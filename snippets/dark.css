@@ -879,6 +879,11 @@ body:not(.is-mobile, .is-phone).theme-dark .view-actions {
   border: 1px solid rgba(144, 209, 199, 0.7) !important;
   border-radius: 9px;
   padding: inherit;
+  background-color: color-mix(
+    in srgb,
+    var(--mint-base-darker) 95%,
+    var(--text-black)
+  );
 }
 
 /* Mobile toolbar options container border */
@@ -942,4 +947,57 @@ body:not(.is-mobile).theme-dark
   .workspace-split.mod-secondary-split
   .view-content {
   background-color: var(--mint-base-darker);
+}
+
+.theme-dark
+  .metadata-property-value[data-property-type="tags"]
+  .multi-select-pill {
+  background-color: #2d5863;
+}
+
+/* -----------------------------------------------------------------------------------
+  Desktop Borders
+----------------------------------------------------------------------------------- */
+
+.theme-dark .workspace-split.mod-vertical > * > .workspace-leaf-resize-handle,
+.theme-dark .workspace-split.mod-primary-split > .workspace-leaf-resize-handle {
+  border-inline-color: color-mix(
+    in srgb,
+    var(--deep-teal-soft) 85%,
+    var(--text-black)
+  );
+}
+
+.theme-dark .workspace-ribbon {
+  border-inline-end-color: color-mix(
+    in srgb,
+    var(--deep-teal-soft) 85%,
+    var(--text-black)
+  );
+}
+
+.theme-dark .workspace-tab-header-container {
+  border-color: color-mix(
+    in srgb,
+    var(--deep-teal-soft) 85%,
+    var(--text-black)
+  );
+}
+
+.theme-dark .workspace-ribbon.mod-primary:before {
+  border-bottom-color: color-mix(
+    in srgb,
+    var(--deep-teal-soft) 85%,
+    var(--text-black)
+  );
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-primary-split
+  .workspace-sidedock-vault-profile {
+  border-top-color: color-mix(
+    in srgb,
+    var(--deep-teal-soft) 85%,
+    var(--text-black)
+  );
 }

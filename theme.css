@@ -1746,7 +1746,7 @@ body.styled-scrollbars ::-webkit-scrollbar-corner {
 -------------------------------------------------*/
 
 /* -----------------------------------
-                EXTRA:  PLUGINS
+        EXTRA:  PLUGINS
 ------------------------------------*/
 
 /* Extended Pandoc Markdown Plugin */
@@ -2645,6 +2645,7 @@ div.modal-header-button.mod-raised.clickable-icon > svg {
   border: 1px solid rgba(14, 70, 87, 0.26);
   border-radius: 9px;
   padding: inherit;
+  background-color: color-mix(in srgb, #99ddd3 96%, var(--text-black));
 }
 
 /* -----------------------------------------------------------------------------------
@@ -2833,5 +2834,145 @@ input[type="number"]:focus-visible {
   input[type="number"]:where(:not(:disabled)):hover {
     border-width: 1.5px;
     border-color: var(--highlight-background);
+  }
+}
+
+/* -----------------------------------------------------------------------------------
+   OUTLINE
+----------------------------------------------------------------------------------- */
+
+/* --------------------
+ Styling of the text 
+ ---------------------- */
+
+.workspace-leaf-content[data-type="outline"] {
+  /* Base font */
+  font-family: "iawriterduos-regular";
+
+  /* Level 1 */
+  .tree-item-self > .tree-item-inner {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--text-black);
+  }
+
+  /* Level 2 */
+  .tree-item-children > .tree-item > .tree-item-self > .tree-item-inner {
+    font-size: 13.5px;
+    text-decoration: underline;
+    font-weight: normal;
+  }
+
+  /* Level 3 */
+  .tree-item-children
+    .tree-item-children
+    > .tree-item
+    > .tree-item-self
+    > .tree-item-inner {
+    font-size: 12.5px;
+    font-weight: normal;
+    font-style: italic;
+    text-decoration: none;
+  }
+
+  /* Level 4 */
+  .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    > .tree-item
+    > .tree-item-self
+    > .tree-item-inner {
+    font-size: 11.5px;
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  /* Level 5 */
+  .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    > .tree-item
+    > .tree-item-self
+    > .tree-item-inner {
+    font-size: 10.5px;
+  }
+
+  /* Level 6 */
+  .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    > .tree-item
+    > .tree-item-self
+    > .tree-item-inner {
+    font-size: 10px;
+    font-weight: normal;
+  }
+}
+
+/* --------------------
+ Styling of the icons 
+ ---------------------- */
+
+.workspace-leaf-content[data-type="outline"] {
+  /* Level 1 */
+  .tree-item-self > .tree-item-icon > svg.svg-icon {
+    color: var(--text-black);
+  }
+
+  /* Level 2 */
+  .tree-item-children
+    > .tree-item
+    > .tree-item-self
+    > .tree-item-icon
+    > svg.svg-icon {
+    color: color-mix(in srgb, var(--text-black) 70%, transparent);
+  }
+
+  /* Level 3 */
+  .tree-item-children
+    .tree-item-children
+    > .tree-item
+    > .tree-item-self
+    > .tree-item-icon
+    > svg.svg-icon {
+    color: color-mix(in srgb, var(--text-black) 60%, transparent);
+  }
+
+  /* Level 4 */
+  .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    > .tree-item
+    > .tree-item-self
+    > .tree-item-icon
+    > svg.svg-icon {
+    color: color-mix(in srgb, var(--text-black) 50%, transparent);
+  }
+
+  /* Level 5 */
+  .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    > .tree-item
+    > .tree-item-self
+    > .tree-item-icon
+    > svg.svg-icon {
+    color: color-mix(in srgb, var(--text-black) 40%, transparent);
+  }
+  /* Level 6 */
+  .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    .tree-item-children
+    > .tree-item
+    > .tree-item-self
+    > .tree-item-icon
+    > svg.svg-icon {
+    color: color-mix(in srgb, var(--text-black) 30%, transparent);
   }
 }
