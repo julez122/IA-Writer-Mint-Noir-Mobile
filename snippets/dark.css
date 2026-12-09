@@ -271,7 +271,7 @@
     to right,
     transparent 0 var(--dark-subsubfolder-line-start),
     #6bc1b4 var(--dark-subsubfolder-line-start) var(--dark-subsubfolder-indent),
-    rgba(14, 70, 87, 0.6) var(--dark-subsubfolder-indent) 100%
+    rgba(14, 70, 87, 0.45) var(--dark-subsubfolder-indent) 100%
   ) !important;
 }
 
@@ -599,7 +599,7 @@
 .theme-dark .markdown-source-view.mod-cm6 .cm-link .cm-underline,
 .theme-dark .markdown-source-view.mod-cm6 .cm-url .cm-underline {
   color: #66ffe0;
-  font-weight: bold;
+  font-weight: normal;
   text-decoration-line: var(--link-external-decoration);
 }
 
@@ -609,7 +609,7 @@
 .theme-dark .markdown-source-view.mod-cm6 .cm-link,
 .theme-dark .markdown-source-view.mod-cm6 .cm-url {
   color: #66ffe0;
-  font-weight: bold;
+  font-weight: normal;
 }
 
 .theme-dark .cm-link:hover,
@@ -642,7 +642,7 @@
 .theme-dark .cm-s-obsidian span.cm-hmd-internal-link,
 .theme-dark .cm-s-obsidian span.cm-formatting-link {
   color: #66ffe0;
-  font-weight: bold;
+  font-weight: 500;
 }
 
 .theme-dark .cm-s-obsidian span.cm-hmd-internal-link:hover {
@@ -861,10 +861,18 @@ body:not(.is-mobile, .is-phone).theme-dark .view-actions {
   border: 1px solid rgba(144, 209, 199, 0.7) !important;
 }
 
+.theme-dark.is-mobile.is-floating-nav .mod-raised {
+  background: #3f6370 !important;
+}
+
+.theme-dark.is-phone .view-header .view-action:hover {
+  border: 1px solid currentColor;
+}
+
 .theme-dark
   .clickable-icon.workspace-drawer-header-icon.mod-raised.mod-settings.iconic-icon {
   border: none;
-  background: var(--background-secondary);
+  background: none !important;
   box-shadow: none;
 }
 
