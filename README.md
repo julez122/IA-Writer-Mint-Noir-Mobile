@@ -4,6 +4,8 @@
 
 ### If you see this on GitHub, [download the theme here!](https://community.obsidian.md/themes/ia-writer-mint-noir-mobile)
 
+### [Consider a small donation (minimum 1€)!](https://ko-fi.com/julez122)
+
 ![Desktop](screenshot_desktop.png)
 
 ![Mobile](screenshot.png)
