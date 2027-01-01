@@ -1,1 +1,4 @@
+# Local configuration files and generated directories
 information.md
+minify/
+.vscode/

@@ -711,13 +711,7 @@ body.theme-dark.is-mobile ::-webkit-scrollbar-thumb:hover {
 }
 
 /* Visible active mobile handle, not necessarily pressed */
-/*  .theme-dark.is-mobile .markdown-source-view.mod-cm6 .cm-table-widget .mod-active-row-handle > .table-row-drag-handle,
-.theme-dark.is-mobile .markdown-source-view.mod-cm6 .cm-table-widget .mod-active-col-handle > .table-col-drag-handle,
-.is-mobile .theme-dark .markdown-source-view.mod-cm6 .cm-table-widget .mod-active-row-handle > .table-row-drag-handle,
-.is-mobile .theme-dark .markdown-source-view.mod-cm6 .cm-table-widget .mod-active-col-handle > .table-col-drag-handle {
-  background-color: rgba(90, 219, 199, 0.10) !important;
-  color: rgba(151, 226, 213, 0.70) !important;
-} */
+/* .theme-dark.is-mobile .markdown-source-view.mod-cm6 .cm-table-widget .mod-active-row-handle > .table-row-drag-handle,.theme-dark.is-mobile .markdown-source-view.mod-cm6 .cm-table-widget .mod-active-col-handle > .table-col-drag-handle,.is-mobile .theme-dark .markdown-source-view.mod-cm6 .cm-table-widget .mod-active-row-handle > .table-row-drag-handle,.is-mobile .theme-dark .markdown-source-view.mod-cm6 .cm-table-widget .mod-active-col-handle > .table-col-drag-handle {background-color: rgba(90, 219, 199, 0.10) !important;color: rgba(151, 226, 213, 0.70)!important;} */
 
 /* Pressed / dragging handle */
 .theme-dark.is-mobile
@@ -1008,4 +1002,23 @@ body:not(.is-mobile).theme-dark
     var(--deep-teal-soft) 85%,
     var(--text-black)
   );
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+Dark Theme Styles for new Obsidian elements introduced in Android version 1.16.2 
+ * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+/* Ensures the new mobile toolbar X button has the same border as other floating elements */
+body:is(.is-mobile).theme-dark
+  .mobile-toolbar-floating-options
+  .mobile-toolbar-option {
+  border: 1px solid rgba(144, 209, 199, 0.7) !important;
+  border-radius: 50px;
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+/* Ensures the inline title is not fully white in dark theme */
+.theme-dark .iconic-title-wrapper .inline-title {
+  color: color-mix(in srgb, var(--deep-teal) 50%, var(--text-black, white));
 }

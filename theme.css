@@ -226,6 +226,7 @@ but below in .theme-light */
   font-size: 1.42em;
   text-decoration: underline;
   text-decoration-style: dashed;
+  text-underline-offset: 3px;
 }
 
 .markdown-rendered h2,
@@ -234,6 +235,7 @@ but below in .theme-light */
   font-size: 1.32em;
   text-align: center;
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .markdown-rendered h3,
@@ -463,7 +465,7 @@ in both light + dark modes
 /* ONE main card only */
 .metadata-container {
   background-color: var(--mint-base-darker) !important;
-  border-radius: 26px !important;
+  border-radius: 20px !important;
   border: 1px solid
     color-mix(in srgb, var(--deep-teal) 26%, var(--mint-base) 74%) !important;
   box-shadow: none !important;
@@ -500,7 +502,7 @@ in both light + dark modes
 /* Optional keep the tags row as a softer pill */
 .metadata-container .metadata-property {
   background: rgba(255, 255, 255, 0.08) !important;
-  border: 0px solid rgba(14, 70, 87, 0.12) !important;
+  border-bottom: 1px solid rgba(14, 70, 87, 0.12) !important;
   border-radius: 0px !important;
   padding: 0.2rem 0.5rem !important;
 }
@@ -523,7 +525,7 @@ in both light + dark modes
   position: relative !important;
   left: 0 !important;
   top: 0 !important;
-  margin: 1rem 1rem 1rem 0.75rem !important;
+  margin: 0.85rem 1rem 0.3rem 0.75rem !important;
   padding: 0 !important;
   transform: none !important;
 }
@@ -861,6 +863,27 @@ For note.tags and file.tags
   svg {
   width: 10px;
   height: 10px;
+}
+
+.metadata-property-value[data-property-type="multitext"]
+  .multi-select-container
+  .multi-select-pill {
+  border-radius: 0px;
+  padding: 6px 0px 8px;
+}
+
+.metadata-container .metadata-property span.metadata-property-icon.iconic-icon {
+  color: var(--deep-teal) !important;
+}
+
+.metadata-container
+  .metadata-property
+  span.metadata-property-icon.iconic-icon
+  svg {
+  height: 18px;
+  width: 18px;
+  stroke-width: 1.5px;
+  margin-inline-end: 2px;
 }
 
 /* -------------------------
@@ -1603,6 +1626,11 @@ BASES CARDS TEXT
 /* ---- Vault arrow ---- */
 .workspace-drawer-header-name-chevron {
   color: var(--deep-teal) !important;
+}
+
+body:is(.is-mobile) .workspace-drawer-header-name-chevron {
+  --icon-size: 15px !important;
+  margin-inline-start: 5px !important;
 }
 
 .workspace-drawer-header-name-chevron svg {
@@ -3064,6 +3092,8 @@ body:has(.is-mobile) .prompt-input[placeholder="Search the web"] {
   border-color: currentColor !important;
 }
 
+/* ----------------------------------------------------------------------------------- */
+
 /* Empty embeds styling */
 .file-embed.mod-empty {
   color: var(--text-faint);
@@ -3124,4 +3154,138 @@ body:not(.is-mobile)
   .multi-select-pill-content {
   padding-bottom: 2px;
   padding-top: 2px;
+}
+
+/* Gives the X icon in metadata multitext fields opacity and aligns it properly */
+.metadata-property-value[data-property-type="multitext"]
+  .multi-select-container
+  .multi-select-pill
+  .multi-select-pill-remove-button {
+  align-self: center;
+  opacity: 0.5;
+}
+
+/* On mobile, resize the X icon in metadata multitext fields and adjust it to reduce space between icon and text */
+body:is(.is-mobile)
+  .metadata-property-value[data-property-type="multitext"]
+  .multi-select-container
+  .multi-select-pill
+  .multi-select-pill-remove-button {
+  margin: 0px;
+  margin-inline: 0px;
+  height: 14px;
+  width: 14px;
+  transform: translateX(-5px);
+  align-self: center;
+  opacity: 0.5;
+}
+
+input.metadata-property-key-input {
+  font-weight: 500;
+  font-size: 12.5px;
+  text-transform: lowercase;
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+Styles for new Obsidian elements introduced in Android version 1.16.2 
+ * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+/* Resizes the new three dot menu button and remove its background color which made it seems disproportionately huge */
+body:is(.is-mobile) button.clickable-icon.workspace-drawer-tab-menu {
+  background-color: transparent;
+  width: 25px;
+}
+
+/* Adjusts the new mobile toolbar size and position; WIP until I find a better solution (height does not seem to respond correctly, neither does padding or font-size) */
+body:is(.is-mobile) .mobile-toolbar {
+  zoom: 0.8;
+  top: 540px;
+}
+
+/* Adjusts the new toolbar X button with the other floating elements in my theme */
+body:is(.is-mobile).mobile-toolbar-floating-options .mobile-toolbar-option {
+  border: 1px solid rgba(14, 70, 87, 0.26) !important;
+  border-radius: 50px;
+}
+
+/* The selected vault in the new vault picker */
+body:is(.is-mobile)
+  .menu.mod-no-icon:has(.menu-item-icon.mod-checked)
+  .menu-item.tappable.mod-checked.selected {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  padding-block: 7px;
+}
+/* The checkmark icon in the selected vault */
+body:is(.is-mobile) .menu.mod-no-icon .menu-item-icon.mod-checked {
+  width: 15px !important;
+  height: auto !important;
+  transform: translateX(-115px);
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+Styles for the new sync log modal introduced in Android version 1.16.2 
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+/* Resize the sync log modal header and its copy button */
+body:is(.is-mobile) .modal.mod-sync-log .modal-header {
+  padding: 20px 0px 0px;
+}
+
+body:is(.is-mobile)
+  .modal.mod-sync-log
+  button.modal-header-button.mod-raised.clickable-icon.mod-start {
+  width: 25px;
+  height: 25px;
+}
+/* Adjust the padding for the sync log filter settings container */
+body:is(.is-mobile) .modal.mod-sync-log .setting-item.sync-log-filters {
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+
+/* Resize the select dropdown in the sync log modal */
+body:is(.is-mobile) .modal.mod-sync-log select.dropdown.mouse-focus,
+body:is(.is-mobile) .modal.mod-sync-log select.dropdown {
+  height: 30px;
+  width: fit-content !important;
+}
+
+body:is(.is-mobile) .modal.mod-sync-log .search-input-container::before {
+  width: 15px;
+  height: 15px;
+}
+
+/* Resize the search input in the sync log modal */
+body:is(.is-mobile)
+  .modal.mod-sync-log
+  .search-input-container
+  input[type="search"] {
+  height: 30px;
+  padding-left: 30px;
+}
+
+/* Add a border for the actual sync log and add bottom margin so Android's nav bar does not overlap it */
+body:is(.is-mobile) .modal.mod-sync-log .sync-log-container {
+  border-block: 1px dashed currentcolor !important;
+  margin-bottom: 46px;
+  margin-top: 10px;
+  filter: brightness(0.85);
+  padding-top: 10px;
+}
+
+body:is(
+    .is-mobile
+  ).clickable-icon.workspace-drawer-header-icon.mod-raised.sync-status-icon.mod-success,
+body:is(.is-mobile)
+  .clickable-icon.workspace-drawer-header-icon.mod-raised.sync-status-icon {
+  background-color: transparent !important;
+  width: 30px;
+  height: 30px;
+}
+
+.clickable-icon.workspace-drawer-header-icon.mod-raised.sync-status-icon:not(
+    .mod-success
+  ) {
+  color: var(--text-black);
 }
